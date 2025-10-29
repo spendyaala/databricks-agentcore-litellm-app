@@ -1,0 +1,6 @@
+litellm
+strands-agents[litellm]
+bedrock-agentcore
+strands-agents-tools
+ddgs
+bedrock-agentcore-starter-toolkit
