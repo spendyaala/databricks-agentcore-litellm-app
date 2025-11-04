@@ -23,8 +23,6 @@ This project demonstrates how to deploy and interact with Elastic's Model Contex
 #### AWS Account Setup
 - Active AWS account with access to Amazon Bedrock 
 - AWS CLI installed and configured 
-- Permissions to use Claude 3 Sonnet model
-- Set up AWS credentials for Bedrock access:
 
 ```shell
 # Set environment variables (temporary)
@@ -39,6 +37,16 @@ aws configure
 #### Databricks Setup
 - Active Databricks account with access to serving endpoints
 - Set up Databricks credentials:
+
+To get the Databricks API Key, 
+- login in to your Databricks on AWS account.
+- click on your name on the top right hand side corner.
+- Click on "Settings" ==> "Developer" and "Manage" under "Access tokens.
+
+![Databricks API Key](./imgs/databrick-apikey.png)
+
+For the databricks API Base, simply get it from the model that you have deployed in Databricks console under "Serving endpoints" in the Left Hand Navigation Bar. 
+Copy the serving endpoint, but ensure that the `DATABRICKS_API_BASE` is upto "serving-endpoints" as shown below in the example. 
 
 ```shell
 # Set Databricks environment variables (required)
@@ -61,9 +69,19 @@ Your AWS credentials need the following permissions:
         {
             "Effect": "Allow",
             "Action": [
+               "iam:*",
                 "ecr:*",
                 "bedrock-agentcore:*",
                 "sts:GetCallerIdentity"
+                "codebuild:CreateProject",
+                "codebuild:DeleteProject",
+                "codebuild:BatchGetBuilds",
+                "codebuild:StartBuild",
+                "s3:CreateBucket",
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:DeleteObject",
+                "s3:ListBucket"                                
             ],
             "Resource": "*"
         }
@@ -72,6 +90,13 @@ Your AWS credentials need the following permissions:
 ```
 
 ## Setup and Installation
+
+0. Clone this repo and change directory in to the app folder.
+
+```bash
+git clone https://github.com/spendyaala/databricks-agentcore-litellm-app.git
+cd databricks-agentcore-litellm-app
+```
 
 1. Set up required environment variables:
    ```bash
